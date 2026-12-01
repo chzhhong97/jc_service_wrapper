@@ -7,3 +7,4 @@ export 'src/models/remote_notification_wrapper.dart';
 export 'src/models/types.dart';
 export 'src/utils/service_utils.dart';
 export 'package:flutter_local_notifications/flutter_local_notifications.dart' show AndroidNotificationChannel;
+export 'package:geolocator/geolocator.dart' show LocationSettings, AndroidSettings, AppleSettings, WebSettings;
