@@ -368,6 +368,18 @@ class FirebaseService extends Service {
   }
 
   @override
+  Future<String?> getAPNSToken() async {
+    try {
+      if(defaultTargetPlatform == TargetPlatform.iOS){
+        return FirebaseMessaging.instance.getAPNSToken();
+      }
+    } catch (e) {
+      debugPrint('FirebaseGetAPNSTokenException: $e');
+    }
+    return null;
+  }
+
+  @override
   Future<void> deleteToken() async {
     try {
       return FirebaseMessaging.instance.deleteToken();
