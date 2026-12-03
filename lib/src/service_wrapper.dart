@@ -666,7 +666,7 @@ abstract class Service{
   StreamSubscription<RemoteMessageWrapper> onMessage(OnMessageReceived onMessageReceived) => onMessageReceivedStream.listen(onMessageReceived);
   StreamSubscription<RemoteMessageWrapper> onMessageOpened(OnMessageReceived onMessageReceived) => onMessageOpenedStream.listen(onMessageReceived);
   Future<String?> getToken() => throw UnimplementedError('getToken() has not been implemented');
-  Future<String?> getAPNSToken() => null;
+  Future<String?> getAPNSToken() async => null;
   Future<void> subscribeToTopic(String topic) => throw UnimplementedError('subscribeToTopic() has not been implemented');
   Future<void> unsubscribeFromTopic(String topic) => throw UnimplementedError('unsubscribeFromTopic() has not been implemented');
 
