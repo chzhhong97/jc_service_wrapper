@@ -208,6 +208,22 @@ class ServiceWrapper{
     }
   }
 
+  Future<String?> getAPNSToken() async {
+    switch(serviceType){
+      case ServiceType.GMS:
+        return resolveServiceSpecificImplementation<FirebaseService>()
+            ?.getAPNSToken();
+      case ServiceType.HMS:
+        return resolveServiceSpecificImplementation<HuaweiService>()
+            ?.getAPNSToken();
+      case ServiceType.WEB:
+        return resolveServiceSpecificImplementation<WebService>()
+            ?.getAPNSToken();
+      default:
+        return null;
+    }
+  }
+
   Stream<RemoteMessageWrapper>? get onMessageReceivedStream {
     switch(serviceType){
       case ServiceType.GMS:
@@ -650,6 +666,7 @@ abstract class Service{
   StreamSubscription<RemoteMessageWrapper> onMessage(OnMessageReceived onMessageReceived) => onMessageReceivedStream.listen(onMessageReceived);
   StreamSubscription<RemoteMessageWrapper> onMessageOpened(OnMessageReceived onMessageReceived) => onMessageOpenedStream.listen(onMessageReceived);
   Future<String?> getToken() => throw UnimplementedError('getToken() has not been implemented');
+  Future<String?> getAPNSToken() => null;
   Future<void> subscribeToTopic(String topic) => throw UnimplementedError('subscribeToTopic() has not been implemented');
   Future<void> unsubscribeFromTopic(String topic) => throw UnimplementedError('unsubscribeFromTopic() has not been implemented');
 
